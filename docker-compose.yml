@@ -1,0 +1,18 @@
+networks:
+  app-tier:
+    driver: bridge
+
+services:
+  fastapi-app:
+    container_name: fastapi_app
+    build:
+      dockerfile: devops/Dockerfile
+      context: .
+      args:
+        - PACKAGE=fastapi-app
+        - PYTHON_VERSION=3.12.8
+    networks:
+      - app-tier
+    command: ["uv", "run", "fastapi-app"]
+    ports:
+      - "8000:8000"
